@@ -1,5 +1,5 @@
 title: 50 Glows
-baseurl: /50glows
+baseurl: /glows
 collections:
   fifty:
     output: true
