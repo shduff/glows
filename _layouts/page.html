@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+{% if page.icon == 'pancake' %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<link rel="icon" href="{{site.baseurl}}/{{ page.icon | default: 'glow' }}.svg" type="image/svg+xml">
+	<link rel="stylesheet" type="text/css" href="{{site.baseurl}}/media/css/style.css">
+	<title>{{page.title}}</title>
+</head>
+<body>
+	
+	{{content}}
+
+</body>
+</html>

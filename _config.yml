@@ -1,0 +1,5 @@
+title: 50 Glows
+baseurl: /50glows
+collections:
+  fifty:
+    output: true

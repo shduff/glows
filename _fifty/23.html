@@ -1,0 +1,60 @@
+---
+number: 23
+layout: fifty
+title: Flickering Candle
+description: While imagining fire, I couldn't help but think about another installation piece I'd seen at Mass MOCA more than a decade ago. In this installation, called <a href="https://massmoca.org/event/spencer-finch-what-time-is-it-on-the-sun/">What time is it on the sun?</a>, Spencer Finch uses a series of stained glass window panes to recreate the light quality of a room being lit by a flickering candle. <img width="100%" src="../../media/fifty/candle.jpg"> He tried to create the color and effect exactly. In this glow effect, I wasn't so exacting, but I wanted to capture the essence of a candle flicker. Continuing to build on my control and use of the gradient, I used a radial—rather than linear—gradient, introducing a series of colors reflecting those I'd used to create the flame in <a href="../22">Glow 22</a>. Here is a simple representation of a candle (not pictured) flickering against a wall. 
+permalink: fifty/23/
+---
+<style>
+	/*Set the background of the page to black.*/
+    body {
+        background-color: black;
+    }
+    /*For any element with the id "object"*/
+    #object {
+        /*Elements with larger z-indexes are "on top of" elements with smaller z-indexes.*/
+		z-index:10;
+	}
+	/*For any element with the id "reflection"*/
+	#reflection {
+		/*Set the position to fixed, meaning relative to the visible window screen*/
+		position:fixed;
+		/*Hid the element*/
+		visibility:hidden;
+		/*Set the z-index to 5, thus placing it "behind" the #object div*/
+		z-index:5;
+		/*Set the height and width to be 100% of the height and width of the parent element, in this case the page*/
+		width:100%;
+		height:100%;
+		/*Place the element flush against the top and left of the screen*/
+		top:0;
+		left:0;
+		/*Set the opacity to 30%*/
+		opacity:.3;
+		/*Apply the keyfrome animation called "reflect" with a 1 second duration and on an infinite loop*/
+		animation:reflect 1s infinite;
+		/*Make any changes to this element take 2 seconds to happen*/
+		transition:2s;
+	}
+	/*Create a keyframe animation called "reflect" which, at increments of 1/3 of the full animation duration, increases and decreases the relative proportions of colors in a radial gradient background, mimicing the flickering effect of candlelight against a wall */
+	@keyframes reflect {
+		0% { background-image: radial-gradient( yellow 10%, gold 33%, orange 44%, darkorange 58%, red 72%, darkred 90%); }
+		33% { background-image: radial-gradient( yellow 24%, gold 33%, orange 59%, darkorange 71%, red 80%, darkred 88%); }
+		66% { background-image: radial-gradient( yellow 12%, gold 24%, orange 39%, darkorange 55%, red 73%, darkred 86%); }
+		100% { background-image: radial-gradient( yellow 24%, gold 33%, orange 59%, darkorange 71%, red 80%, darkred 88%); }
+	}
+</style>
+
+<!-- Create a div with the id "reflection" -->
+<div id="reflection"></div>
+
+<!-- Create a div to hold your object and center it on the page using the "centered" class.-->
+<div class="centered" id="object"></div>
+
+<script>
+	// Any time the #object div is clicked
+	document.getElementById('object').addEventListener('click', function() {
+		// Make the #reflection div visible
+		document.getElementById('reflection').style.visibility = 'visible';
+	});
+</script>

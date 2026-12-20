@@ -1,0 +1,44 @@
+---
+number: 25
+layout: fifty
+title: Lightning
+description: Continuing with the natural lighting effects from the past few glows, this effect was inspired by lightning. It aims to capture the way lightning is at once overpowering and soft-edged, how it seems to start with a soft glow, increasing quickly in brilliance until it fills the sky, then decreasing in intensity to another brief, soft glow before disappearing again. A periodic, gentle change in the opacity of the object creates the ominous sense of darkness and depth that can follow a lightning flash, the on-edge dread you feel as you wait for the next boom of thunder to come. <img width="100%" src="../../media/fifty/lightning.gif"> Using a similar technique to the sunrise in <a href="../24">Glow 24</a>, this effect is implemented using a keyframe animation that changes the background color of the page, controlling the timing of that change to mimic the color and tone of lightning as it flashes through the sky. 
+permalink: fifty/25/
+---
+
+<style>
+	/*Set the background of the page to black.*/
+	body {
+		background:black;
+	}
+	/*Create a keyframe animation called "lightning" which waits different lengths of time between flashes of light. Make the opacity of the flash 60% and, otherwise, return the opacity to 100%*/
+	@keyframes lightning {
+		3% {background:black;}
+		4% {background:lightyellow; opacity:.6;}
+		5% {background:black; opacity:1;}
+		38% {background:black;}
+		39% {background:lightyellow; opacity:.6;}
+		40% {background:black; opacity:1;}
+		43% {background:black;}
+		44% {background:lightyellow; opacity:.6;}
+		45% {background:black; opacity:1;}
+		86% {background:black;}
+		87% {background:lightyellow; opacity:.6;}
+		88% {background:black; opacity:1;}
+		93% {background:black;}
+		94% {background:lightyellow; opacity:.6;}
+		95% {background:black; opacity:1;}
+		100% {background:black;}
+	}
+</style>
+
+<!-- Create a div to hold your object and center it on the page using the "centered" class.-->
+<div id="object" class="centered"></div>
+
+<script>
+	// Any time the #object div is clicked...
+	document.getElementById('object').addEventListener('click', function() {
+		// Apply the animation "lightning" to the page's body with a 14 second duration, ease in and out timeing (meaning it moves slower at the start and end than in the beginning), and on an infinite loop
+		document.body.style.animation = 'lightning 14s ease-in-out infinite';
+	});
+</script>

@@ -1,0 +1,65 @@
+---
+number: 19
+layout: fifty
+title: Xerox
+description: I wanted to do something playful and fun, so took inspiration from the delightful, 90s movie trope of Xerox-ing things you were never meant to Xerox. A face. A butt. Your favorite ecstatic object. <img width="100%" src="../../media/fifty/xerox.gif"> The glow of a copy machine's light is blinding. It's intense. This effect moves a simple rectangle across the screen, making it glow with a box-shadow, capturing that discrete, linear movement so distinctive of a copy machine. Just for the fun of it, I also added a filter to the object, like in <a href="../8">Glow 8</a>, but this time making the image black and white. To solidify the effect, I added a delay to make sure the grayscale filter was applied as the light passed across the object, transforming the object into a photocopy if itself. All of this as an homage to the black-and-white copier. 
+permalink: fifty/19/
+---
+
+<style>
+	/*Set the background of the page to black.*/
+    body {
+        background-color: black;
+    }
+    /*For any element with the id "object"*/
+    #object {
+        /*Set the z-index to 5. This could be any number as long as it's lower than the number of objects it should be behind and higher than objects it should be in front of. Elements with larger z-indexes are "on top of" elements with smaller z-indexes. Note: You have to set the "position" property of any element with a z-index in order for the z-index to work.*/
+        z-index:5;
+    }
+    /*For any element with the id "copy"*/
+	#copy {
+		/*Set the position to fixed, meaning relative to the visible window screen.*/
+		position:fixed;
+		/*Set the z-index to 10, meaning it is "in front of" the #object div*/
+		z-index:10;
+		/*Set the minimum height of the element to be 100% of the window screen, ensuring it is always fullscreen height*/
+		min-height:100%;
+		/*Set its width to 20px*/
+		width:20px;
+		/*Place the copy flush against the right and top of the window screen*/
+		right:0;
+		top:0;
+		/*Apply a light yellow colored box-shadow with these properties.*/
+		box-shadow:0 0 20em 10em lightyellow;
+		/*Make the background-color light yellow, to match the box-shadow*/
+		background-color:lightyellow;
+		/*Make sure any change applied to the element happens over 1 second...*/
+		transition:1s;
+		/*With timing that eases in and out, meaning it's faster at the start and end than in the middle*/
+		transition-timing-function:ease-in-out;
+		/*And then hide this div until we're ready*/
+		visibility:none;
+	}
+</style>
+
+<!-- Create a div with the id "copy" -->
+<div id="copy"></div>
+
+<!-- Create a div to hold your object and center it on the page using the "centered" class.-->
+<div class="centered" id="object"></div>
+
+<script>
+	// Grab the div with the id "copy" and call it "copy" in JavaScript
+	let copy = document.getElementById('copy');
+	// Grab the div with the id "object" and call it "object" in JavaScript
+	let object = document.getElementById('object');
+	// Whenever the #object div is clicked...
+	object.addEventListener('click', function() {
+		// Make #copy visible 
+		copy.style.visibility = 'visible';
+		// And move it to the left on the window screen
+		copy.style.right = '100%';
+		// Set a timer for 1/2 a second, and then turn the picture of the object black and white. This delay lines up the timing of the copy div's movement across the object with the application of the grayscale filter so it seems like the object is transformed by #copy's movement, rather than by an independent process
+		setTimeout(function () {object.style.filter = 'grayscale(100%)'}, 500);
+	});
+</script>
