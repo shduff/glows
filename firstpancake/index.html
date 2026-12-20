@@ -1,144 +1,80 @@
 ---
-layout: page
-title: First Pancake
+layout: null
 permalink: /firstpancake/
-icon: pancake
 ---
-
-<h1 style=";font-size:4em;padding-top:.5em;width:85%;margin:auto;text-align:center;"><span style="font-family:Courier;">EOTDMV2:</span> <span style="font-family:Papyrus;">First Pancake Edition</span></h1>
-	
-<hr>
-
-<section>
-	<div style="width:30%;padding:0 0 0 10em;font-size:10px;font-family:Courier;">
-		<h1 style="font-family:Tacoma;font-size:8em;margin:1em 0 0 1em;">1.</h1>
-		<p>In this first masterpiece, I wanted to try and capture an "implied" movement, per Rosalie's descriptions of movement in her program of study. I was thinking about how to capture the effect of going into the light, being overcome by light, or even the effect when you take a photo or video and are backlit and you become a profile or shapeless shadow, X-Files-style. I wanted to take a picture that already had this effect and amplify it, growing the light to overtake the rest of the image.</p>
-		<p> I really like this picture of Kris and I, and I wanted to implement this effect. The things I really wanted to do was to identify where the lights were in the picture, having whiteness grow outward from each light source into a single mass to take over the picture, "eating" us from the outer edge inwards. I didn't know hot to implement this, so I wound up doing a two phase process.</p>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>First Pancake Edition · 50 Glows</title>
+<link rel="icon" href="{{site.baseurl}}/pancake.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5vw 3rem;max-width:1420px;color:#251f1c;background:#fffdf8;font:clamp(1rem,1.25vw,1.13rem)/1.6 'Courier New',monospace}
+a{color:inherit;text-underline-offset:.2em}a:hover{color:#992d18}
+header{text-align:center;padding:2rem 0 1.6rem}
+h1{font: bold clamp(2.1rem,6vw,5rem)/1.1 Papyrus,Georgia,serif;margin:.3rem 0;text-wrap:balance}
+header span{font-weight:bold;letter-spacing:.15em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:5vw;border-top:1px solid;padding:3rem 0;align-items:start}
+article,figure{min-width:0;margin:0}
+figure{position:sticky;top:2rem;padding:3%}
+section:first-child figure{grid-area:1/2}
+h2{font:bold clamp(2rem,3vw,3rem)/1.1 Georgia,serif;margin:0 0 1rem}
+ol{padding-left:2em}li{margin-bottom:1em}
+button{border:0;background:none;color:inherit;display:block;padding:0;width:100%;cursor:pointer;font:inherit;touch-action:manipulation}
+button:focus-visible{outline:3px solid #934320;outline-offset:5px}
+.frame{position:relative;display:block;background:white;overflow:hidden;aspect-ratio:3/2;transform:rotate(2.5deg);border:clamp(6px,1vw,14px) solid tan;box-shadow:0 5px 12px #29130220}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+#lights{transition:opacity 2s}
+#glowlights{transition:opacity 1.6s}
+.on #lights{opacity:0}
+.on #glowlights{opacity:0;transition:opacity 3s .3s}
+#fieldHolder .frame{aspect-ratio:1;border-color:darkred;transform:rotate(-2deg)}
+#fields{transform-origin:83.333% 55%;transition:transform .8s}
+.on #fields{transform:scale(5.5);transition-duration:2.5s;animation:rock 8s linear 2.5s infinite}
+@keyframes rock{0%,100%{transform:rotate(0) scale(5.5)}33%{transform:rotate(-15deg) scale(5.5)}66%{transform:rotate(15deg) scale(5.5)}}
+.action{display:inline-block;margin-top:1.6rem;font-weight:bold;border-bottom:1px solid}
+footer{border-top:1px solid;padding-top:1.3rem;display:flex;flex-wrap:wrap;gap:1.5rem}
+@media(max-width:850px){
+section{display:flex;flex-direction:column;gap:1.6rem;padding:1.8rem 0}
+figure{position:static;width:100%;max-width:560px;align-self:center}
+article{width:100%;max-width:62ch;margin:auto}
+header{padding:1.4rem 0}h2{font-size:1.9rem}
+}
+@media(prefers-reduced-motion:reduce){.on #fields{animation:none;transition-duration:0s}#fields{transition:none}}
+</style></head><body>
+<header><span>EOTDMV2:</span><h1>First Pancake Edition</h1></header>
+<main>
+<section><figure><button id="light" aria-pressed="false"><span class="frame">
+<img id="glowlights" alt="" src="{{site.baseurl}}/media/firstpancake/glowlights.jpg">
+<img id="lights" alt="Kris and me, backlit" src="{{site.baseurl}}/media/firstpancake/lights.jpg"></span>
+<span class="action">Play the glow</span></button></figure>
+<article><h2>1. Into the light</h2><p>In this first masterpiece, I wanted to try and capture an "implied" movement, per Rosalie's descriptions of movement in her program of study. I was thinking about how to capture the effect of going into the light, being overcome by light, or even the effect when you take a photo or video and are backlit and you become a profile or shapeless shadow, X-Files-style. I wanted to take a picture that already had this effect and amplify it, growing the light to overtake the rest of the image.</p>
+		<p> I really like this picture of Kris and I, and I wanted to implement this effect. The things I really wanted to do was to identify where the lights were in the picture, having whiteness grow outward from each light source into a single mass to take over the picture, "eating" us from the outer edge inwards. I didn't know how to implement this, so I wound up doing a two phase process.</p>
 		<ol>
-			<li>I duplicated the picture, removing the background of one, layering the two versions with the background-less photo in the back. Then, by decreasing the opacity of the front photo it appears the background is being overtaken by light as the white background fades into view/the backgrounded photo fades out. This pretty successfully captured the whiteness growing outward as a single mass."</li>
+			<li>I duplicated the picture, removing the background of one, layering the two versions with the background-less photo in the back. Then, by decreasing the opacity of the front photo it appears the background is being overtaken by light as the white background fades into view/the backgrounded photo fades out. This pretty successfully captured the whiteness growing outward as a single mass.</li>
 			<li>I then decreased the opacity of the remaining picture, making sure to wait until the first opacity change was done, to simulate the overtaking of our bodies by the light. This failed to capture the effect of the light eating us from the outer edges, as our whole bodies faded out at the same rate.</li>
 		</ol>
-		<p>I learned *a lot* about the glowing effect that was in my mind. In a certain way, I see "the glow effect" as a manifestation of the angelic voices that often play when someone ironically or melodramatically or in all earnestness bestows something unto someone else. It's a formal, or faux formal, expression of godliness, of sacredness, that something should be seen as a spiritual object of some kind. I like that it is both earnest and joking. That it reminds me of church (think baptism or communion or the handing of the ring at a wedding) and of the X Files (think government agents in Hazmat suits on a hill in the woods backlit by undefined white lights from behind). This is all conception, but I also learned that I implicitly knew a lot more about the physicality of "the glow effect" as well. I knew that it started from the outside of an object and ate its way in or else emenated from an object and took over the entire scene. It didn't just fade away an object or scene in a linear fashion the way both of my attempts at the effect did. It has an origin.</p>
-		<p>Anyway, here's what I made. Click to activate.</p>
-	</div>
-	<style>
-		#lights, #glowlights {
-			position:absolute;
-			top:40%;
-			left:45%;
-			background-size:cover;
-			height:400px;
-			width:600px;
-			margin:auto;
-			transition:2s;
-			transform:rotate(7deg);
-		}
-		#lights {
-			z-index:5;
-			background-image:url('{{site.baseurl}}/media/firstpancake/lights.jpg');
-			margin:15px;
-		}
-		#glowlights {
-			z-index:3;
-			background-image:url('{{site.baseurl}}/media/firstpancake/glowlights.jpg');
-			border:solid 15px tan;
-		}
-
-		@keyframes fade {
-		  0%   { opacity: 1; }
-		  5% { opacity: 0; }
-		}
-	</style>
-	<div id="lights">
-	</div>
-	<div id="glowlights">
-	</div>
-	<script>
-		var lightImage = document.getElementById('lights');
-		var glowlightsImage = document.getElementById('glowlights');
-
-		lightImage.addEventListener('click', function(element) {
-			if (element.target.classList.contains('fade')) {
-				element.target.classList.remove('fade');
-				element.target.style.opacity = 100;
-				glowlightsImage.style.animation = '';
-			} else {
-				element.target.classList.add('fade');
-				element.target.style.opacity = 0;
-				glowlightsImage.style.animation = 'fade';
-				glowlightsImage.style.animationDelay = '.3s';
-				glowlightsImage.style.animationDuration = '60s';
-				glowlightsImage.style.animationTimingFunction = 'ease-in-out';
-			}
-			
-		});
-	</script>
-</section>
-
-<section>
-	<style>
-		#fieldHolder {
-			position:absolute;
-			top:120%;
-			left:10%;
-			height:600px;
-			width:600px;
-			overflow:hidden;
-			border:solid 10px darkred;
-			transform:rotate(-3deg);
-			margin:2em 0;
-		}
-		#fields {			
-			background-image:url({{site.baseurl}}/media/firstpancake/fields.jpg);
-			background-size:cover;
-			height:100%;
-			width:100%;
-			margin:auto;
-		  	transform-origin:500px 330px;
-		}
-		#fields.zoomed {
-			transform:scale(5.5);
-		}
-
-		@keyframes fieldRock {
-			0%   {transform: rotate(0deg) scale(5.5);}
-		    33%  {transform: rotate(-15deg) scale(5.5);}
-		    66%  {transform: rotate(15deg) scale(5.5);}
-		}	
-	</style>
-	<div style="width:30%;padding:0 0 3em 60%;font-size:10px;font-family:Courier;">
-		<h1 style="font-family:Helvetica;font-size:14em;margin-left:1em;">2.</h1>
-		<p>For this one, I wanted to create an actual movement. I found this photo of a CD by a former bandmate and knew I wanted to Kenny-G-ify it right away. I knew the opening sax line from Careless Whisper had to make an appearance, and that I wanted to zoom in to the strangely pixelated and other-worldly silhouette on the album cover, then begin rocking in an irregular way, trying to capture the way many musicians do when they are lost in the music-making process. Eyes closed, somewhat disembodied, often even out-of-time to the music they are creating. I knew capturing that movement exactly would be a large-scale project, requiring that I cut up and move separate parts of the sax player separately. Instead, I wanted to use a motion that suggested that movement. I decided to try zooming in and then rocking back and forth. While I wasn't going to articulate the sax player at the hips or neck the way the actual movement would require, I thought, if I zoomed in enough, the other-worldliness plus the heavy handed musical choice, might evoke the movement I had in my mind. It would at least be worth the first pancake-style experiment. So, I gave it a go, and here is the result. Click to activate.</p>
-	</div>
-	<audio id="careless">
-		<source src="{{site.baseurl}}/media/firstpancake/careless.m4a">
-	</audio>
-	<div id="fieldHolder">
-		<div id="fields">
-		</div>
-	</div>
-	<script>
-		var careless = document.getElementById('careless');
-		var fieldHolder = document.getElementById('fieldHolder');
-		var fields = document.getElementById('fields');
-
-		fieldHolder.addEventListener('click', function(element) {
-			if (element.target.classList.contains('zoomed')) {
-				element.target.style.transition = '.8s';
-				element.target.classList.remove('zoomed');
-				fields.style.animation = '';
-				careless.pause();
-				careless.currentTime = 0;
-			} else {
-				element.target.style.transition = '2.5s';
-				element.target.classList.add('zoomed');
-				careless.play();
-				fields.style.animation = 'fieldRock';
-				fields.style.animationDuration = '8s';
-				fields.style.animationDelay = '2.5s';
-				fields.style.animationIterationCount = 'infinite';
-				fields.style.animationTimingFunction = 'linear'
-			}
-		});
-	</script>
-</section>
+		<p>I learned <em>a lot</em> about the glowing effect that was in my mind. In a certain way, I see "the glow effect" as a manifestation of the angelic voices that often play when someone ironically or melodramatically or in all earnestness bestows something unto someone else. It's a formal, or faux formal, expression of godliness, of sacredness, that something should be seen as a spiritual object of some kind. I like that it is both earnest and joking. That it reminds me of church (think baptism or communion or the handing of the ring at a wedding) and of the X Files (think government agents in Hazmat suits on a hill in the woods backlit by undefined white lights from behind). </p><p>This is all conception, but I also learned that I implicitly knew a lot more about the physicality of "the glow effect" as well. I knew that it started from the outside of an object and ate its way in or else emanated from an object and took over the entire scene. It didn't just fade away an object or scene in a linear fashion the way both of my attempts at the effect did. It has an origin.</p>
+		</article></section>
+<section><figure><button id="fieldHolder" aria-pressed="false"><span class="frame"><img id="fields" src="{{site.baseurl}}/media/firstpancake/fields.jpg" alt="Album cover with a saxophone player"></span><span class="action">Play with sound</span></button>
+<audio id="careless" preload="none" src="{{site.baseurl}}/media/firstpancake/careless.m4a"></audio></figure>
+<article><h2>2. Careless Whisper</h2><p>For this one, I wanted to create an actual movement. I found this photo of a CD by a former bandmate and knew I wanted to Kenny-G-ify it right away. I knew the opening sax line from Careless Whisper had to make an appearance, and that I wanted to zoom in to the strangely pixelated and other-worldly silhouette on the album cover, then begin rocking in an irregular way, trying to capture the way many musicians do when they are lost in the music-making process. Eyes closed, somewhat disembodied, often even out-of-time to the music they are creating. </p><p>I knew capturing that movement exactly would be a large-scale project, requiring that I cut up and move separate parts of the sax player separately. Instead, I wanted to use a motion that suggested that movement. I decided to try zooming in and then rocking back and forth. </p><p>While I wasn't going to articulate the sax player at the hips or neck the way the actual movement would require, I thought, if I zoomed in enough, the other-worldliness plus the heavy handed musical choice, might evoke the movement I had in my mind. It would at least be worth the first pancake-style experiment. So, I gave it a go, and here is the result.</p></article></section>
+</main>
+<footer><a href="{{site.baseurl}}/">← 50 Glows</a></footer>
+<script>
+const audio=document.getElementById('careless');
+for(const button of document.querySelectorAll('button')){
+ const label=button.querySelector('.action'),initial=label.textContent;
+ button.onclick=()=>{
+  const active=button.classList.toggle('on');
+  button.setAttribute('aria-pressed',String(active));
+  label.textContent=active?'Reset':initial;
+  if(button.id==='fieldHolder'){
+   if(active){label.textContent='Stop and reset';audio.play().catch(()=>{if(button.classList.contains('on'))label.textContent='Reset · audio unavailable'})}
+   else{audio.pause();audio.currentTime=0}
+  }
+ }
+}
+</script></body></html>
